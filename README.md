@@ -1,111 +1,151 @@
 
+# 🛒 E-Commerce Web Application | Spring Boot, JSP & Hibernate
 
-# E-commerce Spring Boot (JSP + Hibernate)
+A full-stack Java-based E-Commerce Web Application developed using **Spring Boot, Spring MVC, JSP, Hibernate ORM, Spring Security, and MySQL**. The application follows a layered MVC architecture and provides separate functionalities for administrators and customers.
 
-Production-oriented Java e-commerce web application built with Spring Boot, JSP, Spring Security, and Hibernate SessionFactory.
+## 🚀 Project Overview
 
-This project follows a layered MVC architecture and supports role-based access for admin and customer workflows.
+This project demonstrates the development of a Java-based e-commerce platform with structured backend architecture, database integration, and role-based access control.
 
-<br/><br/>
+The application separates business logic, database operations, and presentation logic into dedicated layers, making the codebase easier to maintain and extend.
 
-<h1>🛒 E-Commerce Spring Boot</h1>
- 
-<p>A production-oriented Java e-commerce web application built with Spring Boot, JSP, Spring Security, and Hibernate — featuring role-based access for admin and customer workflows.</p>
-<br/>
-<!-- Badges Row 1: Community -->
-<p>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/stargazers">
-    <img src="https://img.shields.io/github/stars/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=f5a623&label=Stars" alt="Stars"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/network/members">
-    <img src="https://img.shields.io/github/forks/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=4a90d9&label=Forks" alt="Forks"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/issues">
-    <img src="https://img.shields.io/github/issues/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=e05c5c&label=Issues" alt="Issues"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/pulls">
-    <img src="https://img.shields.io/github/issues-pr/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=8e44ad&label=Pull+Requests" alt="Pull Requests"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=27ae60&label=Contributors" alt="Contributors"/>
-  </a>
-</p>
+## ✨ Key Features
 
-<br/>
+### 👨‍💼 Admin Module
+- Secure admin authentication.
+- Admin dashboard.
+- Add, update, and manage products.
+- Manage product categories.
+- View and manage customer information.
+- Role-based access to administrative modules.
 
-## Highlights
+### 🛍️ Customer Module
+- Customer registration and login.
+- Secure user authentication.
+- Browse available products.
+- View and manage customer profiles.
+- Access customer-specific pages.
 
-- Server-rendered e-commerce app (JSP views)
-- Spring Security authentication and role-based authorization
-- Custom Hibernate SessionFactory configuration (non-Spring-Data JPA runtime)
-- MySQL-backed persistence with DAO and service layers
-- Admin modules for products, categories, and customer listing
-- User modules for registration, login, profile management, and product browsing
-- Jenkins pipeline file included for CI/CD bootstrap
+### 🔐 Security Features
+- Spring Security integration.
+- Role-based authorization for ADMIN and USER.
+- Protected administrative endpoints.
+- CSRF protection for form submissions.
+- Separate login pages for administrators and customers.
 
-## Tech Stack
+## 🛠️ Technology Stack
 
-<p>
-  <img src="https://img.shields.io/badge/Java-11-ED8B00?style=flat-square&logo=openjdk&logoColor=white&labelColor=1a1a2e" alt="Java 11"/>
-  <img src="https://img.shields.io/badge/Spring%20Boot-2.6.4-6DB33F?style=flat-square&logo=springboot&logoColor=white&labelColor=1a1a2e" alt="Spring Boot"/>
-  <img src="https://img.shields.io/badge/Spring%20Security-5.x-6DB33F?style=flat-square&logo=springsecurity&logoColor=white&labelColor=1a1a2e" alt="Spring Security"/>
-  <img src="https://img.shields.io/badge/Hibernate-ORM-59666C?style=flat-square&logo=hibernate&logoColor=white&labelColor=1a1a2e" alt="Hibernate"/>
-  <img src="https://img.shields.io/badge/MySQL-8.x-4479A1?style=flat-square&logo=mysql&logoColor=white&labelColor=1a1a2e" alt="MySQL"/>
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=flat-square&logo=apachemaven&logoColor=white&labelColor=1a1a2e" alt="Maven"/>
-</p>
+| Category | Technologies |
+|---|---|
+| Programming Language | Java 11 |
+| Backend Framework | Spring Boot 2.6.4 |
+| Web Framework | Spring MVC |
+| Security | Spring Security 5.x |
+| ORM | Hibernate |
+| Frontend | JSP, HTML, CSS, JavaScript |
+| Template Technologies | JSTL |
+| Database | MySQL 8 |
+| Build Tool | Maven |
+| Application Server | Embedded Apache Tomcat |
+| CI/CD | Jenkins |
 
-- Java 11
-- Spring Boot 2.6.4
-- Spring MVC
-- Spring Security
-- Hibernate ORM (via `LocalSessionFactoryBean`)
-- JSP + JSTL + Tomcat Jasper
-- MySQL 8 connector
-- Maven
+## 🏗️ Application Architecture
 
-## Project Structure
+The application follows a layered MVC architecture.
 
 ```text
-src/main/java/com/jtspringproject/JtSpringProject/
-  configuration/     # Security config
-  controller/        # MVC controllers
-  dao/               # Data access layer
-  models/            # Entities
-  services/          # Business layer
-  repository/        # Spring Data repository (partial)
-  HibernateConfiguration.java
-  JtSpringProjectApplication.java
-src/main/resources/
-  application.properties
-src/main/webapp/views/
-  *.jsp
-basedata.sql
-pom.xml
+             Client Browser
+                    |
+                    v
+             JSP Presentation
+                    |
+                    v
+               Spring MVC
+                    |
+                    v
+               Controllers
+                    |
+                    v
+              Service Layer
+                    |
+                    v
+                 DAO Layer
+                    |
+                    v
+               Hibernate ORM
+                    |
+                    v
+                 MySQL DB
 ```
 
-## Getting Started
+### Architecture Components
+
+- **Controller Layer:** Handles incoming HTTP requests and manages application navigation.
+- **Service Layer:** Contains business logic and application workflows.
+- **DAO Layer:** Handles database operations.
+- **Model Layer:** Defines application entities and data structures.
+- **Configuration Layer:** Manages Hibernate and Spring Security configurations.
+- **Presentation Layer:** Uses JSP and JSTL for server-side rendering.
+
+## 📁 Project Structure
+
+```text
+E-commerce-project-springBoot/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/jtspringproject/JtSpringProject/
+│       │       ├── configuration/
+│       │       ├── controller/
+│       │       ├── dao/
+│       │       ├── models/
+│       │       ├── services/
+│       │       ├── repository/
+│       │       ├── HibernateConfiguration.java
+│       │       └── JtSpringProjectApplication.java
+│       │
+│       ├── resources/
+│       │   └── application.properties
+│       │
+│       └── webapp/
+│           └── views/
+│               └── *.jsp
+│
+├── basedata.sql
+├── jenkins file
+├── pom.xml
+└── README.md
+```
+
+## ⚙️ Installation & Setup
 
 ### Prerequisites
 
-- Java 11+
-- Maven 3.8+
-- MySQL or MariaDB
+- Java JDK 11 or higher
+- Apache Maven 3.8+
+- MySQL 8.0
+- IntelliJ IDEA / Eclipse
+- Git
 
-### 1) Clone and move into project
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/jaygajera17/E-commerce-project-springBoot.git
+https://github.com/itspranavssgit/E-commerce-platform-Java-Project
+
 cd E-commerce-project-springBoot
 ```
 
-### 2) Configure database
+### Step 2: Configure MySQL Database
 
-Update `src/main/resources/application.properties`:
+Update the following configuration in:
+
+`src/main/resources/application.properties`
 
 ```properties
 db.driver=com.mysql.cj.jdbc.Driver
 db.url=jdbc:mysql://localhost:3306/ecommjava?createDatabaseIfNotExist=true
-db.username=your_db_user
+db.username=your_db_username
 db.password=your_db_password
 
 hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
@@ -114,113 +154,135 @@ hibernate.hbm2ddl.auto=update
 entitymanager.packagesToScan=com
 ```
 
-### 3) Optional: seed sample data
+Replace the database username and password with your local MySQL credentials.
 
-Run `basedata.sql` against your database if you want initial categories/users/products.
+### Step 3: Import Sample Data
 
-Note: sample credentials in `basedata.sql` are development-only defaults.
+Optionally execute the `basedata.sql` file in MySQL to initialize sample categories, users, and products.
 
-### 4) Run the app
+### Step 4: Build the Application
 
 ```bash
 mvn clean package
+```
+
+### Step 5: Run the Application
+
+```bash
 mvn spring-boot:run
 ```
 
-## IDE Notes (IntelliJ)
+Access the application:
 
-If JSP views are not resolved, set the run configuration working directory to `$MODULE_WORKING_DIR$`.
+`http://localhost:8080/`
 
-## Core Endpoints
+## 🔗 Application Endpoints
 
-### Public/User
+### Customer Endpoints
 
-- `/`
-- `/login`
-- `/register`
-- `/newuserregister`
-- `/user/products`
-- `/profileDisplay`
+| Endpoint | Description |
+|---|---|
+| `/` | Home page |
+| `/login` | Customer login |
+| `/register` | Customer registration |
+| `/newuserregister` | New user registration |
+| `/user/products` | Browse products |
+| `/profileDisplay` | Customer profile |
 
-### Admin
+### Admin Endpoints
 
-- `/admin/`
-- `/admin/Dashboard`
-- `/admin/products`
-- `/admin/categories`
-- `/admin/customers`
+| Endpoint | Description |
+|---|---|
+| `/admin/` | Admin module |
+| `/admin/Dashboard` | Admin dashboard |
+| `/admin/products` | Product management |
+| `/admin/categories` | Category management |
+| `/admin/customers` | Customer management |
 
-## Security Model
+## 🔒 Role-Based Access Control
 
-- Admin routes under `/admin/**` require role `ADMIN`
-- User routes require role `USER`
-- Login pages:
-  - Admin: `/admin/login`
-  - User: `/login`
-- CSRF protection is enabled for form submissions
+The application uses Spring Security to implement role-based access control.
 
-## Build and Test
+| Role | Permissions |
+|---|---|
+| ADMIN | Access administrative modules and management features |
+| USER | Access customer-facing functionalities |
 
-```bash
-mvn clean verify
-```
+Administrative routes are protected under `/admin/**`, while customer functionality is restricted according to the configured USER authorization rules.
 
-Notes:
+## 🔄 Database & ORM Integration
 
-- `mvn test` requires a reachable database because context startup initializes Hibernate and datasource beans.
+The application uses Hibernate ORM with a custom `LocalSessionFactoryBean` configuration for database connectivity and persistence.
 
-## CI/CD
+Key implementation components:
 
-A Jenkins pipeline is included in `jenkins file` with stages for:
+- Hibernate SessionFactory configuration.
+- Entity-based database mapping.
+- DAO-based database operations.
+- MySQL database connectivity.
+- Service-layer separation.
+- Hibernate schema management.
 
-- Checkout
-- Build
-- Test
-- Deploy (template placeholder)
+## 🔧 CI/CD Integration
 
-Adjust branch, deployment steps, and credentials for your environment.
+A Jenkins pipeline configuration is included to provide a foundation for continuous integration and deployment.
 
-## Troubleshooting
+The pipeline includes:
 
-- `Could not resolve placeholder 'db.driver'`:
-  - Ensure all `db.*` keys exist in `application.properties`
-- JSP pages not rendering:
-  - Verify working directory and `spring.mvc.view.prefix=/views/`
-- Tests failing on startup:
-  - Start MySQL and verify connection credentials first
+1. Source code checkout.
+2. Maven build.
+3. Test execution.
+4. Deployment stage placeholder.
 
-## Screenshots
+Deployment configuration and credentials can be customized according to the target environment.
 
-![Preview 1](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/02a04d3c-1fc9-418c-b231-639f6525d07e)
-![Preview 2](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/24c4451b-43a6-4c23-a78a-786eab4303b0)
-![Preview 3](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/93c1baeb-326c-450f-867e-a883900a6644)
+## 📸 Application Screenshots
 
-## Roadmap
+Add your application screenshots below.
 
-See the full roadmap in [roadmap.md](roadmap.md).
+| Module | Screenshot |
+|---|---|
+| Customer Interface | Add screenshot |
+| Product Listing | Add screenshot |
+| Admin Dashboard | Add screenshot |
 
-Current priorities:
+## 🎯 Future Enhancements
 
-- Solid foundation: CI, Docker Compose, contribution workflow, and test coverage.
-- Complete e-commerce domain: cart, checkout, auth, search, and API docs.
-- Industry patterns: caching, concurrency control, observability, and scalability.
-- Long-term architecture: event-driven patterns and microservice decomposition guide.
+- Shopping cart functionality.
+- Order placement and checkout.
+- Payment gateway integration.
+- Product search and filtering.
+- Product inventory management.
+- REST API integration.
+- Docker-based deployment.
+- Automated unit and integration testing.
+- Application monitoring and logging.
+- Caching and performance optimization.
 
-## Demo
+## 📚 Learning Outcomes
 
-demo video: https://youtu.be/c6WWdINWSlI
+Through this project, I gained practical experience in:
 
-## ⭐ Support This Project
+- Java application development.
+- Spring Boot and Spring MVC architecture.
+- Hibernate ORM and database connectivity.
+- Spring Security and role-based authorization.
+- JSP-based server-side rendering.
+- Layered application architecture.
+- Maven-based project management.
+- CI/CD fundamentals using Jenkins.
 
-If this project helped you, please consider giving it a star on GitHub.
-Your support helps improve visibility and motivates future maintenance.
+## 👨‍💻 Developer
 
-## Star History
+**Pranav Narayankar**
 
-<a href="https://www.star-history.com/?repos=jaygajera17%2FE-commerce-project-springBoot&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&legend=top-left" />
- </picture>
-</a>
+B.Tech – Computer Science Engineering  
+DKTE Society's Textile & Engineering Institute, Ichalkaranji
+
+**Technical Interests:** Java Development | Backend Development | Spring Boot | SQL | Full-Stack Development
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star.
+
+**Technologies:** Java | Spring Boot | JSP | Hibernate | Spring Security | MySQL | Maven | Jenkins
